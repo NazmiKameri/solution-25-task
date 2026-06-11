@@ -1,0 +1,25 @@
+# Local-only agent guidance — kept out of the repo by request
+AGENTS.md
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment (dev .env is intentionally committed for this task; real secrets stay out)
+.env.local
+*.local
+
+# Test / coverage
+coverage/
+
+# Logs & OS cruft
+*.log
+npm-debug.log*
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
