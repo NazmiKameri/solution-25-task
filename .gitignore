@@ -23,3 +23,7 @@ npm-debug.log*
 # Editor
 .vscode/
 .idea/
+.gstack/
+
+# TypeScript build info
+*.tsbuildinfo
