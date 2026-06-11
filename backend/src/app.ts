@@ -2,6 +2,8 @@ import express from "express";
 import helmet from "helmet";
 import cors from "cors";
 import { productsRouter } from "./routes/products.routes";
+import { ordersRouter } from "./routes/orders.routes";
+import { apiKeyGuard } from "./middleware/apiKey";
 import { errorHandler } from "./middleware/errorHandler";
 
 export function createApp() {
@@ -15,7 +17,9 @@ export function createApp() {
     res.json({ status: "ok" });
   });
 
+  app.use("/api", apiKeyGuard);
   app.use("/api/products", productsRouter);
+  app.use("/api/orders", ordersRouter);
 
   app.use(errorHandler);
 
