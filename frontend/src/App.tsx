@@ -1,48 +1,54 @@
-import { useProducts } from "./hooks/useProducts";
-import { formatMoney } from "./lib/money";
+import { NavLink, Navigate, Route, Routes } from "react-router-dom";
+import ProductsPage from "./pages/ProductsPage";
+import CreateOrderPage from "./pages/CreateOrderPage";
+import OrderConfirmationPage from "./pages/OrderConfirmationPage";
+import { useCartState } from "./hooks/useCartState";
+
+const tabClass = ({ isActive }: { isActive: boolean }) => (isActive ? "tab tab--active" : "tab");
 
 export default function App() {
-  const { products, loading, error } = useProducts();
+  const { cart, count, add, setQuantity, remove, clear } = useCartState();
 
   return (
-    <main className="container">
-      <h1>Inventory & Orders</h1>
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="topbar__inner">
+          <div className="topbar__brand">
+            <span className="topbar__logo">IO</span>
+            <span className="topbar__title">Inventory &amp; Orders</span>
+          </div>
+          <nav className="tabs">
+            <NavLink to="/products" className={tabClass}>
+              Products
+            </NavLink>
+            <NavLink to="/order" className={tabClass}>
+              New order
+              {count > 0 && <span className="tab__count">{count}</span>}
+            </NavLink>
+          </nav>
+        </div>
+      </header>
 
-      {loading && <p>Loading…</p>}
-      {error && (
-        <p className="error">
-          {error.code}: {error.message}
-        </p>
-      )}
-
-      {!loading && !error && (
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>SKU</th>
-              <th>Price</th>
-              <th>Stock</th>
-            </tr>
-          </thead>
-          <tbody>
-            {products.map((product) => (
-              <tr key={product.id}>
-                <td>{product.name}</td>
-                <td>{product.sku}</td>
-                <td>{formatMoney(product.price)}</td>
-                <td>
-                  {product.stockQuantity}
-                  {product.stockQuantity === 0 && <span className="badge badge--out">out</span>}
-                  {product.stockQuantity > 0 && product.stockQuantity <= 5 && (
-                    <span className="badge badge--low">low</span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </main>
+      <main className="page">
+        <Routes>
+          <Route path="/" element={<Navigate to="/products" replace />} />
+          <Route path="/products" element={<ProductsPage cart={cart} onAdd={add} />} />
+          <Route
+            path="/order"
+            element={
+              <CreateOrderPage
+                cart={cart}
+                onAdd={add}
+                onQtyChange={setQuantity}
+                onRemove={remove}
+                onClear={clear}
+              />
+            }
+          />
+          <Route path="/orders/:id" element={<OrderConfirmationPage />} />
+          <Route path="*" element={<p>Not found.</p>} />
+        </Routes>
+      </main>
+    </div>
   );
 }

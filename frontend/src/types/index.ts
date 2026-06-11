@@ -36,3 +36,8 @@ export interface InsufficientStockItem {
   requested: number;
   available: number;
 }
+
+export interface CartLine {
+  product: Product;
+  quantity: number;
+}
